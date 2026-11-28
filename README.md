@@ -35,9 +35,9 @@ Bitcoin on Ethereum, not a protocol waiting on a launch. Token-bearing protocols
 shown in the Live view with their market caps as facts. The board says a protocol
 *records* no token, never that it has none.
 
-### What changed from v2 (radar-2-peer)
+### What changed from v1 (radar-2-peer)
 
-- **Shrunk peer multiples.** v2 used a hard cliff: a category with ≥3 peers got its
+- **Shrunk peer multiples.** v1 used a hard cliff: a category with ≥3 peers got its
   own median, anything smaller fell back to the global median. v3 shrinks the
   category median toward the global with 3 pseudo-peers, so a 1-peer category keeps
   some of its own signal (e.g. Risk Curators: 1 peer, api3 at 2.97x, shrunk to
@@ -70,8 +70,8 @@ models predict log market cap. Metric: median absolute log error
 
 | Model | Train | Test |
 | --- | --- | --- |
-| v2 approach (category median ≥3 peers, else global; weights 0.5 / 0.05) | 1.257 | 1.818 |
-| Shrunk multiples (k=3, winsorized), v2 weights | 1.144 | 1.662 |
+| v1 approach (category median ≥3 peers, else global; weights 0.5 / 0.05) | 1.257 | 1.818 |
+| Shrunk multiples (k=3, winsorized), v1 weights | 1.144 | 1.662 |
 | **v3 final (shrunk, growth 0.25, chain 0.03, monotonic)** | **1.133** | **1.636** |
 | Plain TVL × shrunk multiple (no adjustment factors) | 1.114 | 1.543 |
 
