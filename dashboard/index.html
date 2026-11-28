@@ -3,12 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header class="topbar">
+  <span class="mark" aria-hidden="true"></span>
+  <span class="brand">Token Radar</span>
+  <span class="topmeta"><span id="asOf"></span> · DefiLlama protocol index · radar-3-peer model</span>
+</header>
+
+<main>
+  <section class="intro">
+    <div>
+      <h1>Which tokenless protocol would be worth the most if it launched one?</h1>
+      <p class="lede">We start from the house watchlist — protocols holding $50M or more in TVL with no token recorded — then score every other rankable protocol the same way, so the board runs past the watchlist to the early names. Each implied value is priced from the market caps of tokens that already trade, and it stays a model estimate, never a promise.</p>
+    </div>
+    <dl class="stats">
+      <div><dt>Watchlist covered</dt><dd id="statWatchlist"></dd></div>
+      <div><dt>Pre-token rows scored</dt><dd id="statRanked"></dd></div>
+      <div><dt>Set aside, not ranked</dt><dd id="statSetAside"></dd></div>
+      <div><dt>Live-token protocols</dt><dd id="statLive"></dd></div>
+    </dl>
+  </section>
+
+  <section class="cards" id="topCards" aria-label="Top five protocols"></section>
+
+  <section class="controls">
+    <label class="field">Search
+      <input id="search" type="search" placeholder="Search name or category" autocomplete="off">
+    </label>
+    <label class="field">Category
+      <select id="categoryFilter"><option value="">All categories</option></select>
+    </label>
+    <label class="field">Chain
+      <select id="chainFilter"><option value="">All chains</option></select>
+    </label>
+    <label class="check"><input id="watchlistOnly" type="checkbox"> Watchlist only</label>
+    <div class="tabs" role="tablist" aria-label="View">
+      <button class="tab active" data-view="pre" role="tab" aria-selected="true">Pre-token</button>
+      <button class="tab" data-view="live" role="tab" aria-selected="false">Live token</button>
+      <button class="tab" data-view="setaside" role="tab" aria-selected="false">Set aside</button>
+    </div>
+    <span class="count" id="rowCount"></span>
+  </section>
+
+  <p class="tablehint" id="tableHint"></p>
+  <div class="tablewrap">
+    <table id="board">
+      <thead><tr>
+        <th data-sort="rank">Rank</th>
+        <th data-sort="name">Protocol</th>
+        <th data-sort="tvl">TVL</th>
+        <th data-sort="growth">7d</th>
+        <th data-sort="age">Age</th>
+        <th data-sort="multiple">Multiple</th>
+        <th data-sort="implied">Implied value</th>
+        <th>Token</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <section class="panels">
+    <div class="panel" id="peerPanel">
+      <h2>Peer multiples by category</h2>
+      <p class="panelnote">Each bar is the shrunk peer multiple for one category — its launched peers' median market-cap-to-TVL ratio, pulled toward the global median. Categories with no launched peer use the global multiple.</p>
+      <div class="peerbars" id="peerBars"></div>
+    </div>
+    <div class="panel" id="modelPanel">
+      <h2>How the model is checked</h2>
+      <p class="panelnote">The 128 launched protocols were split 80/20 by slug hash, within each category. Peer multiples were fitted on the training split only, then used to predict log market cap. The number shown is the median absolute log error — lower is better.</p>
+      <div class="valid" id="validRows"></div>
+      <p class="panelnote">Read plainly: the peer-multiple core is what the data supports. The growth, age and chain adjustments do not beat the plain multiple out of sample; they are kept small as priors for ranking protocols that have no token yet, where age without a token and recent growth are the radar's subject. A median log error near 1.6 is roughly a fivefold median miss: this is a rough pricing, not a price target.</p>
+    </div>
+  </section>
+</main>
+
+<dialog id="detail">
+  <form method="dialog"><button class="close" value="close" aria-label="Close">Close</button></form>
+  <div id="detailBody"></div>
+</dialog>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>

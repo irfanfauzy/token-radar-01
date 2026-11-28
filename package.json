@@ -1,4 +1,1 @@
-{
-  "type": "module",
-  "private": true
-}
+{"description":"Token Radar: rank every pre-token protocol by what its launch would be worth","license":"MIT","name":"token-radar","private":true,"scripts":{"start":"node main.ts --input input/snapshot.json","validate":"node tools/validate.mjs"},"type":"module","version":"2.0.0"}

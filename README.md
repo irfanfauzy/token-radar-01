@@ -57,7 +57,10 @@ shown in the Live view with their market caps as facts. The board says a protoco
   and the age (young protocols get twice-weekly touches), the hold names the
   protocol's age band, TVL band and the model's own implied value, and the log
   step names the hold and the capital. The scam warning and the fresh-wallet step
-  stay deliberately uniform.
+  stay deliberately uniform. Working capital is $50 for protocols under $50M of
+  TVL and $100 at or above it. The hold runs 3 months for protocols under six
+  months old, 6 months up to two years old, and 12 months beyond that; protocols
+  under six months old get visited twice a week, older ones once a week.
 - **Dashboard v2.** Peer-multiples-by-category bar strip, the validation numbers
   in the model panel, per-row drivers in the detail view (which factor lifts or
   drags this row, in % and $), a "Multiple" sort option, and a wider detail
@@ -88,6 +91,14 @@ growth 0 / chain 0.03, but the surface is flat within ~0.02 and 0.25 keeps 7d
 growth a live input, with test error unchanged within noise (1.636 vs 1.628).
 A median log error of 1.64 is roughly a 5x median miss: this is a rough pricing,
 not a price target, and the dashboard says so.
+
+One cell prints a hair below the table: running `tools/validate.mjs` gives the
+v1 test error as 1.817, not 1.818 — the unrounded value is 1.8174949, a whisker
+under the 1.8175 rounding line. The grid search runs growth {0, 0.25, 0.5}
+against chain {0, 0.03, 0.05} on train; its best point is growth 0, chain 0.03
+(train 1.111, test 1.628). The hump shape peaks near 540 days and falls back
+to 0.8 by 1,095 days: at the final weights it scores train 1.137, test 1.697,
+against 1.133 / 1.636 for the monotonic shape.
 
 ## Run it
 
